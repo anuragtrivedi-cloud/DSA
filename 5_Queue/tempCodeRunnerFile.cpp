@@ -1,3 +1,6 @@
-
-//    cout << q.getSize()<<endl;
-//     cout << q.getFront()<<endl;
+)){
+            cout << 0 <<" ";
+        }
+        else{
+            cout << arr[q.front()] <<" ";
+        }
