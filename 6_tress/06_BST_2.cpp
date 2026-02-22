@@ -1,5 +1,6 @@
 #include<iostream>
 #include<queue>
+#include<limits.h>
 using namespace std;
 
 class Node{
@@ -14,6 +15,42 @@ class Node{
         this -> right = NULL;
     }
 };
+
+// For the Largest BST in the binary tree
+class NodeData {
+    public:
+    int size;
+    int minVal;
+    int maxVal;
+    bool validBST;
+
+    NodeData(int size,int max,int min,bool valid){
+       this -> size = size;
+       minVal = min;
+       maxVal = max;
+       validBST = valid;
+    }
+};
+Node* bulidTree(Node* root){
+    cout <<"Enter the data: "<<endl;
+    int data;
+    cin >> data;
+    root = new Node(data);
+
+    if(data == -1){
+        return NULL;
+    }
+
+    cout <<"Enter data for inserting in left of "<<data<<endl;
+    root -> left = bulidTree(root->left);
+    cout <<"Enter data for inserting in right of "<<data<<endl;
+    root -> right = bulidTree(root->right);
+
+    return root;
+
+
+}
+
 
 Node* insertInToBST(Node* root, int data){
     if(root == NULL) {
@@ -122,17 +159,104 @@ void printLinkedList(Node* head){
     cout << endl;
 }
 
-int main(){
-    int inorder[]={1,2,3,4,5,6,7,8};
-    int s=0;
-    int e=7;
-    Node* root = inorderTravesalBST(inorder,s,e);
-    levelOrderTraversal(root);
 
-    cout << "Printing sorted linked list:" <<endl;
-    Node* head = NULL;
-    convertIntoSortedDLL(root,head);
-    printLinkedList(head);
+// doubly Linked list to BST
+Node* doublleLLtoBST(Node* &head,int n){
+    // base case
+    if(n <= 0 || head == NULL) return NULL;
+
+    Node* leftSubtree = doublleLLtoBST(head,n-1-n/2);
+
+    Node* root = head;
+
+    root->left = leftSubtree;
+
+    head = root -> right; // remember this line  
+
+    root -> right = doublleLLtoBST(head,n/2);
+
+   
+    return root;
+}
+
+
+// Largest BST  in the Binary tree
+NodeData findLargestBST(Node* root,int &ans){
+   if(root == NULL){
+    NodeData temp(0,INT_MIN,INT_MAX,true);
+    return temp;
+   }
+
+   NodeData leftKaAns = findLargestBST(root->left,ans);
+   NodeData rightKaAns = findLargestBST(root->right,ans);
+   
+   //Checking starts here
+   NodeData currNodeKaAns( leftKaAns.size + rightKaAns.size + 1,max(root->data,rightKaAns.maxVal),min(root->data,leftKaAns.minVal),false);
+
+//    currNodeKaAns.size = leftKaAns.size + rightKaAns.size + 1;
+//    currNodeKaAns.maxVal = max(root->data,rightKaAns.maxVal);
+//    currNodeKaAns.maxVal = min(root->data,leftKaAns.minVal);
+
+   if(leftKaAns.validBST && rightKaAns.validBST && (root->data > leftKaAns.maxVal && root->data < rightKaAns.minVal)){
+    currNodeKaAns.validBST = true;
+   }
+   else{
+    currNodeKaAns.validBST = false;
+   }
+   
+   if(currNodeKaAns.validBST){
+    ans = max(ans,currNodeKaAns.size);
+   }
+   return currNodeKaAns;
+   
+
+
+}
+
+int main(){
+    // int inorder[]={1,2,3,4,5,6,7,8};
+    // int s=0;
+    // int e=7;
+    // Node* root = inorderTravesalBST(inorder,s,e);
+    // levelOrderTraversal(root);
+
+    // cout << "Printing sorted linked list:" <<endl;
+    // Node* head = NULL;
+    // convertIntoSortedDLL(root,head);
+    // printLinkedList(head);
+
+    // Node* root1 = NULL;
+    // root1 = doublleLLtoBST(head,8);
+    // cout << "Level order traversal for root1:"<<endl;
+    // levelOrderTraversal(root1);
+
+
+    // Hard code for the Binary tree
+    Node* root = NULL;
+    // Node* first = new Node(2);
+    // Node* second = new Node(4);
+    // Node* fourth = new Node(1);
+   
+
+    // root->left = first;
+    // root->right = second;
+    // first->left = third;
+    // first->right = fourth;
+  
+    
+
+    cout <<"Printing the tree"<<endl;
+    root = bulidTree(root);
+    levelOrderTraversal(root);
+    
+    
+    int ans = 0;
+    findLargestBST(root,ans);
+    cout << "Largest BST in the Binary tree: "<< ans <<endl;
+
+    
+
+
     
 
 }

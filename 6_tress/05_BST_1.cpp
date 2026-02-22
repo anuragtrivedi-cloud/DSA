@@ -202,23 +202,23 @@ int main(){
     cout <<"Printing the tree:"<<endl;
     levelOrderTraversal(root);
 
-    cout <<"printing postOrder:"<<" ";
-    postOrderTravesal(root);
-    cout <<endl;
-    cout <<"printing preOrder"<<" ";
-    preOrderTravesal(root);
-     cout <<endl;
-    cout <<"printing inOrder"<<" ";
-    inOrderTravesal(root);
-    cout <<endl;
+    // cout <<"printing postOrder:"<<" ";
+    // postOrderTravesal(root);
+    // cout <<endl;
+    // cout <<"printing preOrder"<<" ";
+    // preOrderTravesal(root);
+    //  cout <<endl;
+    // cout <<"printing inOrder"<<" ";
+    // inOrderTravesal(root);
+    // cout <<endl;
 
-    cout <<findNodeInBST(root,1);
+    // cout <<findNodeInBST(root,1);
 
-    cout <<endl;
-    cout <<"Minimum value:"<<minVal(root)<<endl;
-    cout <<"Maximum value:"<<maxVal(root)<<endl;
+    // cout <<endl;
+    // cout <<"Minimum value:"<<minVal(root)<<endl;
+    // cout <<"Maximum value:"<<maxVal(root)<<endl;
 
-    deleteNodeInBST(root,15);
-    levelOrderTraversal(root);
+    // deleteNodeInBST(root,15);
+    // levelOrderTraversal(root);
     return 0;
 }

@@ -71,7 +71,7 @@ void preOrder(node* root){
 
 
 }
-void posOrder(node* root){
+void posOrder(node* root){ // LRN
     // base case
     if(root == NULL){
         return;
